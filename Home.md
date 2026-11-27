@@ -1,1 +1,51 @@
-Welcome to the IO_MFi wiki!
+# 紹介
+
+IO_MFi は、MFi (NTT ドコモの i モードの着信メロディ、拡張子 .mld) を読む PHP ライブラリです。
+ファイルヘッダ部、データインフォメーション部、トラック部のイベント列を配列に読み込み (parse)、ダンプし (dump) ます。
+書き出し (build) はありません。初期の試作です。
+バイト単位の読み込みに [IO_Bit](https://github.com/yoya/IO_Bit) を使っています。
+
+ライセンスは MIT です。
+
+# 概要
+
+## インストール
+
+PHP 5.6 以降と IO_Bit (`^4.0`) が必要です。
+
+```
+% composer require yoya/io_mfi
+```
+
+composer を使わない場合は、IO_MFi と IO_Bit の `IO` を PHP の include_path に置きます。
+
+```
+% git clone https://github.com/yoya/IO_Bit.git
+% git clone https://github.com/yoya/IO_MFi.git
+% cp -r IO_Bit/IO IO_MFi/IO <PHP_INCLUDE_DIR>/.
+```
+
+`IO/MFi.php` は、カレントディレクトリに `vendor/autoload.php` があればそれを読み、無ければ include_path から `IO/Bit.php` を読みます。
+
+## できること
+
+- ファイルヘッダ部 (`melo`) を読み、ファイル長を確かめる
+- データインフォメーション部 (`titl`, `sorc`, `vers`, `date`, `copy`, `prot`, `note`, `exst`。知らない識別子は中身をそのまま持つ)
+- トラック部 (`trac`) のイベント: ノートメッセージ (ボイス・音程・音の長さ。MFi2 の音の強さとオクターブシフト) と拡張ステータス
+- 構造のダンプ (音程の音名つき)
+
+# ページ一覧
+
+| ページ | 内容 |
+|---|---|
+| [設計](https://github.com/yoya/IO_MFi/wiki/Design) | クラスの構成、配列のキー、parse の流れ、エラー時の挙動、既知の制限 |
+| [利用方](https://github.com/yoya/IO_MFi/wiki/Usage) | 読む・ノートを並べる・ダンプするコード例と、`sample/mfidump.php` の使い方 |
+| [機能](https://github.com/yoya/IO_MFi/wiki/API) | プロパティとメソッドの一覧 |
+
+# テスト
+
+```
+% php -d include_path=.:../IO_Bit tests/run.php
+```
+
+IO_Bit は `vendor/` (composer install した場合) か include_path から読みます。失敗すると終了コード 1 を返します。
