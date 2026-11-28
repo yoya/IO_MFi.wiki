@@ -13,7 +13,10 @@ IO_MFi は、MFi (NTT ドコモの i モードの着信メロディ、拡張子 
 
 PHP 5.6 以降と IO_Bit (`^4.0`) が必要です。
 
+yoya/io_mfi は Packagist に登録されていないので、Composer ではリポジトリを指定してから入れます。
+
 ```
+% composer config repositories.io_mfi vcs https://github.com/yoya/IO_MFi
 % composer require yoya/io_mfi
 ```
 
