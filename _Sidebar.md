@@ -11,6 +11,7 @@
 ### リンク
 
 - [GitHub リポジトリ](https://github.com/yoya/IO_MFi)
+- [Packagist (yoya/io_mfi)](https://packagist.org/packages/yoya/io_mfi)
 
 ---
 
