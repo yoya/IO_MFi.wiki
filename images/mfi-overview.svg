@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290" font-family="sans-serif" font-size="13">
+  <rect width="780" height="290" fill="#fff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#222">MFi ファイルの全体像 (test.mld, MFi2, 74 バイト)</text>
+  <text x="20" y="48" fill="#666" font-size="11">左の数字はファイル先頭からのバイト位置。数値はすべてビッグエンディアン</text>
+  <rect x="70" y="62" width="690" height="44" fill="#cfe3ff" stroke="#333"/>
+  <text x="84" y="82" fill="#222" font-weight="bold">ファイルヘッダ部 (13 バイト)</text>
+  <text x="84" y="98" fill="#333" font-size="12">"melo"、ファイル長 66、トラック部までのサイズ 28、データタイプ 2 / 1 (MFi2・全曲)、トラック数 1</text>
+  <rect x="70" y="114" width="690" height="64" fill="#ffe2b8" stroke="#333"/>
+  <text x="84" y="132" fill="#222" font-weight="bold">データインフォメーション部 (25 バイト)</text>
+  <text x="380" y="132" fill="#333" font-size="12">「識別子 4 + 長さ 2 + データ」の繰り返し</text>
+  <g stroke="#333" fill="#fff6cc">
+    <rect x="90" y="140" width="200" height="28"/><rect x="296" y="140" width="200" height="28"/><rect x="502" y="140" width="240" height="28"/>
+  </g>
+  <g fill="#333" font-size="12">
+    <text x="98" y="159">titl: "test" (曲名)</text><text x="304" y="159">sorc: 0 (プロテクト情報)</text><text x="510" y="159">note: 1 (ノートを 4 バイトに)</text>
+  </g>
+  <rect x="70" y="186" width="690" height="94" fill="#d6f0d0" stroke="#333"/>
+  <text x="84" y="204" fill="#222" font-weight="bold">トラック部</text>
+  <text x="180" y="204" fill="#333" font-size="12">"trac"、長さ 28、イベント列 (どのイベントも 4 バイト)</text>
+  <g stroke="#333" fill="#fff">
+    <rect x="90" y="214" width="160" height="26"/><rect x="254" y="214" width="160" height="26"/><rect x="418" y="214" width="160" height="26"/><rect x="582" y="214" width="160" height="26"/>
+    <rect x="90" y="246" width="160" height="26"/><rect x="254" y="246" width="160" height="26"/><rect x="418" y="246" width="160" height="26"/>
+  </g>
+  <g fill="#333" font-size="12">
+    <text x="98" y="232">0: テンポ 120</text><text x="262" y="232">0: 音色 0</text><text x="426" y="232">0: 音量 63</text><text x="590" y="232">0: ド (長さ 48)</text>
+    <text x="98" y="264">48: レ (長さ 48)</text><text x="262" y="264">48: ミ (長さ 48)</text><text x="426" y="264">48: 曲の終わり</text>
+  </g>
+  <text x="590" y="262" fill="#666" font-size="11">「数字:」は前のイベント</text>
+  <text x="590" y="275" fill="#666" font-size="11">からの時間 (Δタイム)</text>
+  <g fill="#666" font-size="11" text-anchor="end">
+    <text x="62" y="70">0</text><text x="62" y="122">13</text><text x="62" y="194">38</text><text x="62" y="280">74</text>
+  </g>
+</svg>

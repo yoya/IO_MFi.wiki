@@ -41,6 +41,7 @@ composer を使わない場合は、IO_MFi と IO_Bit の `IO` を PHP の inclu
 | [設計](https://github.com/yoya/IO_MFi/wiki/Design) | クラスの構成、配列のキー、parse の流れ、エラー時の挙動、既知の制限 |
 | [利用方](https://github.com/yoya/IO_MFi/wiki/Usage) | 読む・ノートを並べる・ダンプするコード例と、`sample/mfidump.php` の使い方 |
 | [機能](https://github.com/yoya/IO_MFi/wiki/API) | プロパティとメソッドの一覧 |
+| [MFi 形式](https://github.com/yoya/IO_MFi/wiki/Format) | MFi の構造の解説 (入門から実務まで、図付き) |
 
 # テスト
 
