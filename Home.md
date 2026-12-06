@@ -1,9 +1,8 @@
 # 紹介
 
 IO_MFi は、MFi (NTT ドコモの i モードの着信メロディ、拡張子 .mld) を読む PHP ライブラリです。
-ファイルヘッダ部、データインフォメーション部、トラック部のイベント列を配列に読み込み (parse)、ダンプし (dump) ます。
-書き出し (build) はありません。初期の試作です。
-バイト単位の読み込みに [IO_Bit](https://github.com/yoya/IO_Bit) を使っています。
+ファイルヘッダ部、データインフォメーション部、トラック部のイベント列を配列に読み込み (parse)、ダンプし (dump)、配列からバイナリに書き戻し (build) ます。初期の試作です。
+バイト単位の読み書きに [IO_Bit](https://github.com/yoya/IO_Bit) を使っています。
 
 ライセンスは MIT です。
 
@@ -32,14 +31,20 @@ composer を使わない場合は、IO_MFi と IO_Bit の `IO` を PHP の inclu
 - ファイルヘッダ部 (`melo`) を読み、ファイル長を確かめる
 - データインフォメーション部 (`titl`, `sorc`, `vers`, `date`, `copy`, `prot`, `note`, `exst`。知らない識別子は中身をそのまま持つ)
 - トラック部 (`trac`) のイベント: ノートメッセージ (ボイス・音程・音の長さ。MFi2 の音の強さとオクターブシフト) と拡張ステータス
-- 構造のダンプ (音程の音名つき)
+- 構造のダンプ (音程の音名つき)。`-h` で要素ごとのバイト列の 16 進ダンプも
+- 配列を書き換えてバイナリに書き戻す (build)。長さとオフセットは計算し直し、変更しなければ元のファイルとバイト単位で一致
+
+## できないこと
+
+- 拡張ステータスの中身 (テンポ、音色、音色編集など) の解釈
+- イベントの時刻や音程を扱いやすい形に変換すること (配列の値をそのまま書き換えます)
 
 # ページ一覧
 
 | ページ | 内容 |
 |---|---|
-| [設計](https://github.com/yoya/IO_MFi/wiki/Design) | クラスの構成、配列のキー、parse の流れ、エラー時の挙動、既知の制限 |
-| [利用方](https://github.com/yoya/IO_MFi/wiki/Usage) | 読む・ノートを並べる・ダンプするコード例と、`sample/mfidump.php` の使い方 |
+| [設計](https://github.com/yoya/IO_MFi/wiki/Design) | クラスの構成、配列のキー、parse と build の流れ、エラー時の挙動、既知の制限 |
+| [利用方](https://github.com/yoya/IO_MFi/wiki/Usage) | 読む・ノートを並べる・書き換えて書き出す・ダンプするコード例と、`sample/mfidump.php`、`sample/mfirebuild.php` の使い方 |
 | [機能](https://github.com/yoya/IO_MFi/wiki/API) | プロパティとメソッドの一覧 |
 | [MFi 形式](https://github.com/yoya/IO_MFi/wiki/Format) | MFi の構造の解説 (入門から実務まで、図付き) |
 

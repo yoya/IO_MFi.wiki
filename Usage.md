@@ -75,6 +75,41 @@ foreach ($mfi->tracks as $track) {
 1.00s voice:0 note:E length:48 velocity:32 octave:1
 ```
 
+## 書き換えて書き出す
+
+曲名とテンポを書き換えて、別のファイルに書き出す例です。`build()` は長さやオフセットを計算し直します。
+
+```php
+require_once 'IO/MFi.php';
+
+$mfi = new IO_MFi();
+$mfi->parse(file_get_contents('test.mld'));
+$mfi->datainfos[0]['Data'] = 'new title';         // titl
+$mfi->tracks[0]['Events'][0]['Data'] = 90;        // tempo 120 -> 90
+file_put_contents('out.mld', $mfi->build());
+
+$out = new IO_MFi();
+$out->parse(file_get_contents('out.mld'));
+echo "FileLength:{$out->headers['FileLength']} OffsetToTrack:{$out->headers['OffsetToTrack']}\n";
+echo "titl (len:{$out->datainfos[0]['Length']}): {$out->datainfos[0]['Data']}\n";
+echo "tempo: {$out->tracks[0]['Events'][0]['Data']}\n";
+```
+
+```
+FileLength:71 OffsetToTrack:33
+titl (len:9): new title
+tempo: 90
+```
+
+何も変えずに `build()` すると、元のファイルとバイト単位で同じになります。`sample/mfirebuild.php` はこれをするスクリプトです。
+
+```
+% php vendor/yoya/io_mfi/sample/mfirebuild.php -f test.mld > out.mld
+% cmp test.mld out.mld
+```
+
+書き戻せない値 (範囲外の値や、`note` が 1 なのに `Data2` が無いノートなど) では `build()` が `Exception` を投げます。
+
 ## エラーを扱う
 
 壊れたデータでは `parse()` が例外を投げます。`IO_Bit_Exception` も `Exception` の子クラスなので、まとめて受けられます。
@@ -97,7 +132,7 @@ Exception: FileLength(66) is not real FileLength(40) - 8
 
 ## ダンプする
 
-`dump()` はプロパティの中身を表示します。`sample/mfidump.php` はこれを呼ぶだけのスクリプトです。
+`dump()` はプロパティの中身を表示します。`sample/mfidump.php` はこれを呼ぶだけのスクリプトです。ファイルは `-f <file>` でも指定できます (`-f -` で標準入力)。
 
 ```
 % php vendor/yoya/io_mfi/sample/mfidump.php test.mld
@@ -130,6 +165,25 @@ Track Part
              Voice: 0  Note: 31(E)  Length:48
              Velocity: 32  OctaveShift: 1
       [6]  DeltaTime: 48  StatusInfo: 255  223  Data: 0
+```
+
+`-h` を付けると、ファイルヘッダ、データインフォメーションの各エントリ、各トラックのヘッダ、各イベントの後に、そのバイト列の 16 進ダンプが入ります (`dump(array('hexdump' => true))` と同じ)。
+
+```
+% php vendor/yoya/io_mfi/sample/mfidump.php -f test.mld -h
+(先頭略)
+  NumberOfTrack: 1
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000  6d 65 6c 6f 00 00 00 42  00 1c 02 01 01           melo   B     
+Data Information Part:
+  [0] titl (len:4) Data: test
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000                                          74 69 74               tit
+0x00000010  6c 00 04 74 65 73 74                              l  test
+  [1] sorc (len:1) Data: 0
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000010                       73  6f 72 63 00 01 00               sorc   
+(以下略)
 ```
 
 ファイルを指定しないと使い方を、読めないデータではエラーのメッセージを STDERR に出し、終了コード 1 で終わります。
