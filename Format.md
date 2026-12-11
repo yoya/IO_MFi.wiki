@@ -238,6 +238,14 @@ MFi を読むプログラムでは、次の点に気を付けます。
 ファイルヘッダ部、データインフォメーション部、トラック部のノートメッセージ (MFi2 の音の強さとオクターブシフトを含む) を読みます。拡張ステータスは種類と値 (または中身のバイト列) を持つだけで、解釈しません。配列を書き換えて書き出すこと (build) もできます。
 そのほかの制限は [[設計|Design]] の「既知の制限」にあります。
 
+## note 情報がイベントのバイト幅を変える
+
+`mfi2.mld` のデータ情報 `note` は `00 01`。最初のノート `00 1B 30 FD` の末尾 FD は追加データで、上位 6 ビット `FD >> 2 = 63` が velocity、下位 2 ビット `FD & 3 = 1` が octave shift の符号。次のノートの末尾 `82` ならそれぞれ 32 と 2 になる。
+
+3 バイトで次のノートに進むと、FD を次イベントのデルタタイムとして読んでしまう。トラックに入る前に読んだ `note` が後続のイベント境界を決める例。
+
+[テストデータ生成コード](https://github.com/yoya/IO_MFi/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_MFi/blob/master/tests/run.php)
+
 ## 仕様
 
 - [MFi ファイルフォーマット](http://www.awm.jp/~yoya/cache/homepage2.nifty.com/cstation/mfi_1.html) (cstation による解析資料のキャッシュ。公式の仕様書ではない)
