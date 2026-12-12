@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="sans-serif" font-size="12">
+  <rect width="800" height="400" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">イベントの形と長さの決まり方</text>
+  <text x="20" y="46" fill="#666" font-size="11">1 マス 1 バイト。長さの欄が無いイベントは、2 バイト目と 3 バイト目の値だけで長さが決まる</text>
+  <g font-size="12" fill="#222">
+    <text x="20" y="86">ノート (note = 0)</text>
+    <text x="20" y="136">ノート (note = 1)</text>
+    <text x="20" y="186">拡張ステータス B</text>
+    <text x="20" y="236">拡張ステータス A</text>
+    <text x="20" y="286">拡張情報 (f0〜ff)</text>
+  </g>
+  <g stroke="#333">
+    <rect x="170" y="66" width="60" height="30" fill="#e8e8e8"/><rect x="230" y="66" width="60" height="30" fill="#d6f0d0"/><rect x="290" y="66" width="60" height="30" fill="#fff6cc"/>
+    <rect x="170" y="116" width="60" height="30" fill="#e8e8e8"/><rect x="230" y="116" width="60" height="30" fill="#d6f0d0"/><rect x="290" y="116" width="60" height="30" fill="#fff6cc"/><rect x="350" y="116" width="60" height="30" fill="#ffe2b8"/>
+    <rect x="170" y="166" width="60" height="30" fill="#e8e8e8"/><rect x="230" y="166" width="60" height="30" fill="#cfe3ff"/><rect x="290" y="166" width="60" height="30" fill="#eadcff"/><rect x="350" y="166" width="60" height="30" fill="#fff6cc"/>
+    <rect x="170" y="216" width="60" height="30" fill="#e8e8e8"/><rect x="230" y="216" width="60" height="30" fill="#cfe3ff"/><rect x="290" y="216" width="60" height="30" fill="#eadcff"/><rect x="350" y="216" width="60" height="30" fill="#fff6cc"/><rect x="410" y="216" width="120" height="30" fill="#ffd9ec"/>
+    <rect x="170" y="266" width="60" height="30" fill="#e8e8e8"/><rect x="230" y="266" width="60" height="30" fill="#cfe3ff"/><rect x="290" y="266" width="60" height="30" fill="#eadcff"/><rect x="350" y="266" width="120" height="30" fill="#ffe2b8"/><rect x="470" y="266" width="180" height="30" fill="#ffd9ec"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-size="11">
+    <text x="200" y="86">Δ</text><text x="260" y="86">ステータス</text><text x="320" y="86">音長</text>
+    <text x="200" y="136">Δ</text><text x="260" y="136">ステータス</text><text x="320" y="136">音長</text><text x="380" y="136" font-size="10">強さ・oct</text>
+    <text x="200" y="186">Δ</text><text x="260" y="186" font-family="monospace">ff</text><text x="320" y="186" font-family="monospace">80〜ef</text><text x="380" y="186">値</text>
+    <text x="200" y="236">Δ</text><text x="260" y="236" font-family="monospace">ff</text><text x="320" y="236" font-family="monospace">00〜7f</text><text x="380" y="236">値</text><text x="470" y="236">exst バイト</text>
+    <text x="200" y="286">Δ</text><text x="260" y="286" font-family="monospace">ff</text><text x="320" y="286" font-family="monospace">f0〜ff</text><text x="410" y="286">長さ (2, BE)</text><text x="560" y="286">中身 (長さの分)</text>
+  </g>
+  <g fill="#333" font-size="11">
+    <text x="420" y="86">3 バイト。MFi1 と、note が無いか 0 の MFi2</text>
+    <text x="420" y="136">4 バイト。データインフォメーションの note が 1</text>
+    <text x="420" y="186">4 バイト。テンポ、音量、NOP、トラックの終わりなど</text>
+    <text x="540" y="236">4 + exst バイト (vavi-sound の読み方)</text>
+    <text x="660" y="286">6 + 長さ バイト</text>
+  </g>
+  <g fill="#333" font-size="11">
+    <text x="20" y="330">ステータス (2 バイト目) が 0xff でなければノートで、上位 2 ビットがボイス、下位 6 ビットが音程。0xff なら 3 バイト目の範囲で形が分かれる</text>
+    <text x="20" y="348">IO_MFi は拡張ステータス A も B と同じ 4 バイトとして読み (exst を使わない)、長さ付きとして読むのは f0, f1, ff だけ</text>
+    <text x="20" y="366">vavi-sound は 0x3f, 0x7f, 0xbf のステータスも 0xff と同じ形の拡張ステータスとして読む</text>
+    <text x="20" y="384" fill="#666">Δ は 1 バイト (0〜255)。足りない間は NOP (ff de 00) を挟む</text>
+  </g>
+</svg>

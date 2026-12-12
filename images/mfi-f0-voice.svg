@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="sans-serif" font-size="12">
+  <rect width="800" height="420" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">音色編集 (ff f0, MFi1) の中身とオペレータ 4 バイトのビット配置</text>
+  <text x="20" y="46" fill="#666" font-size="11">cstation の資料 (掲示板の書き込みをまとめたもの) による。資料の例はエレキベース</text>
+  <g stroke="#333">
+    <rect x="20" y="62" width="40" height="32" fill="#e8e8e8"/><rect x="60" y="62" width="40" height="32" fill="#cfe3ff"/><rect x="100" y="62" width="40" height="32" fill="#cfe3ff"/>
+    <rect x="140" y="62" width="80" height="32" fill="#ffe2b8"/><rect x="220" y="62" width="40" height="32" fill="#eadcff"/>
+    <rect x="260" y="62" width="50" height="32" fill="#fff6cc"/><rect x="310" y="62" width="160" height="32" fill="#d6f0d0"/><rect x="470" y="62" width="160" height="32" fill="#d6f0d0"/><rect x="630" y="62" width="60" height="32" fill="#fff6cc"/>
+    <rect x="690" y="62" width="90" height="32" fill="#f2f2f2"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-size="11">
+    <text x="40" y="82">Δ</text><text x="80" y="82" font-family="monospace">ff</text><text x="120" y="82" font-family="monospace">f0</text>
+    <text x="180" y="82">長さ (2)</text><text x="240" y="82" font-family="monospace">01</text>
+    <text x="285" y="82">パート</text><text x="390" y="82">モジュレータ (4)</text><text x="550" y="82">キャリア (4)</text><text x="660" y="82">オクターブ</text>
+    <text x="735" y="82">次のパート…</text>
+  </g>
+  <g fill="#666" font-size="11">
+    <text x="140" y="112">長さ = 1 + 10 × パート数 (0x0b, 0x15, 0x1f, 0x29)</text>
+    <text x="260" y="128">1 パート 10 バイト。パートは bit6-5 (01, 21, 41, 61)。オクターブは下位 2 ビットで発音域を選ぶ</text>
+  </g>
+  <text x="20" y="166" fill="#222" font-weight="bold">オペレータ 4 バイト (モジュレータとキャリアで共通。キャリアは最後の 3 ビットが空き)</text>
+  <g stroke="#333">
+    <rect x="20"  y="178" width="72" height="34" fill="#d6f0d0"/><rect x="92" y="178" width="24" height="34" fill="#fff6cc"/><rect x="116" y="178" width="24" height="34" fill="#fff6cc"/><rect x="140" y="178" width="24" height="34" fill="#fff6cc"/><rect x="164" y="178" width="48" height="34" fill="#ffe2b8"/>
+    <rect x="212" y="178" width="48" height="34" fill="#ffe2b8"/><rect x="260" y="178" width="96" height="34" fill="#cfe3ff"/><rect x="356" y="178" width="48" height="34" fill="#eadcff"/>
+    <rect x="404" y="178" width="48" height="34" fill="#eadcff"/><rect x="452" y="178" width="96" height="34" fill="#ffd9ec"/><rect x="548" y="178" width="48" height="34" fill="#e8e8e8"/>
+    <rect x="596" y="178" width="96" height="34" fill="#e8e8e8"/><rect x="692" y="178" width="24" height="34" fill="#fff6cc"/><rect x="716" y="178" width="72" height="34" fill="#d6f0d0"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-size="11">
+    <text x="56" y="199">ML</text><text x="104" y="199">VIV</text><text x="128" y="199">EG</text><text x="152" y="199">SUS</text><text x="188" y="199">RR 上</text>
+    <text x="236" y="199">RR 下</text><text x="308" y="199">DR</text><text x="380" y="199">AR 上</text>
+    <text x="428" y="199">AR 下</text><text x="500" y="199">SL</text><text x="572" y="199">TL 上</text>
+    <text x="644" y="199">TL 下</text><text x="704" y="199">WF</text><text x="752" y="199">FB</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="116" y="230">1 バイト目 (bit7-0)</text><text x="308" y="230">2 バイト目</text><text x="500" y="230">3 バイト目</text><text x="692" y="230">4 バイト目</text>
+  </g>
+  <g stroke="#999"><line x1="212" y1="174" x2="212" y2="216"/><line x1="404" y1="174" x2="404" y2="216"/><line x1="596" y1="174" x2="596" y2="216"/></g>
+  <g fill="#333" font-size="11">
+    <text x="20" y="262">ML マルチプル (倍音比、3 ビット)、VIV ビブラート許可 (ff f1 で使う)、EG (資料に説明なし)、SUS サスティン</text>
+    <text x="20" y="280">RR リリースレート (4 ビット、上下に分かれる)、DR ディケイレート (4)、AR アタックレート (4、上下に分かれる)</text>
+    <text x="20" y="298">SL サスティンレベル (4)、TL トータルレベル (6、上 2 と下 4)、WF 波形 (0 サイン波、1 半波)、FB フィードバック (3、モジュレータだけ)</text>
+    <text x="20" y="332">2 オペレータの FM 音源の音色を、1 パート 10 バイトで丸ごと書き換える。MFi2 では使えない (資料)</text>
+    <text x="20" y="350">ビブラート ff f1 は長さ 3: <tspan font-family="monospace">00 ff f1 00 03 01 &lt;パート&gt; &lt;スイッチ&gt;</tspan>。スイッチは bit7-6 が 00 ならオフ、それ以外はオン</text>
+    <text x="20" y="368">MFi2 の機種依存 ff ff には、4 オペレータの音色を定義する形もある (N503i、s.ueno 氏の情報)</text>
+    <text x="20" y="400" fill="#666">IO_MFi は ff f0, ff f1 の中身を Data にバイト列のまま持つだけで、パラメータには分けない</text>
+  </g>
+</svg>
